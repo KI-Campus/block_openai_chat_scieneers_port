@@ -10,7 +10,6 @@ define([], function() {
         drawer.style.maxWidth = '700px';
         drawer.style.width = '700px';
 
-        // Sync page margin to the default drawer width on wide viewports.
         if (window.innerWidth > 1200) {
             page.style.marginRight = '700px';
         }

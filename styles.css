@@ -7,10 +7,17 @@
     margin-bottom: 0.5rem;
 }
 .block_openai_chat_scieneers [id^="openai_input"] {
+    display: block;
+    box-sizing: border-box;
     padding: 0.5rem;
     border-radius: 0.5rem;
     border: 1px solid gray;
     width: 100%;
+    max-height: 10rem;
+    field-sizing: content;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    resize: none;
     transition: background 0.4s ease;
 }
 .block_openai_chat_scieneers [id^="openai_input"].error {

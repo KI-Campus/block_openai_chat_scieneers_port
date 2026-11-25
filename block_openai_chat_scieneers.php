@@ -165,7 +165,7 @@ class block_openai_chat_scieneers extends block_base {
             </div>
         ';
 
-        $this->content->footer .= '<input id="openai_input-' . $this->instance->id . '" placeholder="' . get_string('askaquestion', 'block_openai_chat_scieneers') . '" type="text" name="message" />';
+        $this->content->footer .= '<textarea id="openai_input-' . $this->instance->id . '" placeholder="' . get_string('askaquestion', 'block_openai_chat_scieneers') . '" name="message" rows="1"></textarea>';
 
         $this->content->footer .= '
             <div class="send-row">
