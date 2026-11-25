@@ -24,7 +24,7 @@
 
 class block_openai_chat_scieneers extends block_base {
     public function init() {
-        $this->title = get_string('openai_chat_scieneers', 'block_openai_chat_scieneers');
+        $this->title = get_string('blocktitle', 'block_openai_chat_scieneers');
     }
 
     public function has_config() {
@@ -77,11 +77,11 @@ class block_openai_chat_scieneers extends block_base {
         $this->content = new stdClass;
         $greeting = get_string('chatbot_greeting', 'block_openai_chat_scieneers');
 
-        $this->content->text = '<ul class="chatnavbar" style="list-style: none; display: inline">
+        /* $this->content->text = '<ul class="chatnavbar" style="list-style: none; display: inline">
             <li class="active-elem" style="display: inline">Chatbot</li>
             <li class="inactive-elem" style="display: inline">
             <a href="https://ki-campus.org/kontakt" target="_blank">Kontaktformular</a></li>
-        </ul>';
+        </ul>'; */
 
         $this->content->text .= '
             <button type="button"
@@ -149,10 +149,6 @@ class block_openai_chat_scieneers extends block_base {
             <div id="openai_chat_scieneers_log-' . $this->instance->id . '"></div>
         ';
 
-        $this->content->footer = '<div class="infotext"> ' . get_string('askaquestion', 'block_openai_chat_scieneers') . ' </div>';
-
-        $this->content->footer .= '<input id="openai_input-' . $this->instance->id . '" placeholder="' . get_string('askaquestion', 'block_openai_chat_scieneers') . '" type="text" name="message" />';
-
         $this->content->footer .= '
             <div class="scieneers-socratic-toggle">
                 <div class="custom-control custom-switch">
@@ -169,10 +165,15 @@ class block_openai_chat_scieneers extends block_base {
             </div>
         ';
 
+        $this->content->footer .= '<input id="openai_input-' . $this->instance->id . '" placeholder="' . get_string('askaquestion', 'block_openai_chat_scieneers') . '" type="text" name="message" />';
+
         $this->content->footer .= '
-            <button id="openai_send-' . $this->instance->id . '" class="btn btn-primary" type="button" style="margin: 10px 0;">
-                ' . get_string('sendmessage', 'block_openai_chat_scieneers') . ' <i class="fa fa-arrow-right" aria-hidden="true" style="font-size: 0.8rem"></i>
-            </button>
+            <div class="send-row">
+                <button id="openai_send-' . $this->instance->id . '" class="btn btn-primary" type="button">
+                    ' . get_string('sendmessage', 'block_openai_chat_scieneers') . ' <i class="fa fa-arrow-right" aria-hidden="true" style="font-size: 0.8rem"></i>
+                </button>
+                <a href="https://ki-campus.org/kontakt" target="_blank">Kontaktformular</a>
+            </div>
         ';
         return $this->content;
     }

@@ -1,7 +1,8 @@
 .block_openai_chat_scieneers [id^="openai_chat_scieneers_log"] {
     display: flex;
     flex-direction: column;
-    max-height: calc(50vh - 5rem);
+    min-height: calc(60vh - 5rem);
+    max-height: calc(60vh - 5rem);
     overflow-y: scroll;
     margin-bottom: 0.5rem;
 }
@@ -108,8 +109,8 @@
 
 .block_openai_chat_scieneers h3 {
     color: #3a2a78;
-    font-size: 24px;
     font-weight: 400;
+    margin-bottom: 0;
 }
 
 .block_openai_chat_scieneers .chatnavbar {
@@ -144,6 +145,7 @@
     border:1px solid #CFC9E8;
     border-radius:20px;
     margin-top: 1rem !important;
+    min-height: calc(60vh - 5rem);
 }
 
 .block_openai_chat_scieneers #chatbotgreeting {
@@ -200,7 +202,6 @@
     border-radius: 3rem;
     color: #fff !important;
     background-color: #3A2A78 !important;
-    padding: 15px 23px;
     border: none;
     background-image: linear-gradient(90deg, #5D4CB3, #5D4CB3);
     background-repeat: no-repeat;
@@ -234,7 +235,7 @@
     display: flex;
     align-items: center;
     gap: 0;
-    margin-top: 0.5rem;
+    margin: .5rem 0 .5rem 0;
     position: relative;
 }
 
@@ -264,6 +265,8 @@
 .send-row {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
 .block_openai_chat_scieneers .scieneers-socratic-info:hover + .scieneers-socratic-info-popup,
@@ -304,8 +307,8 @@
 
 .block-drawer-resize::after {
     content: "⋮";
-    color: #6c757d;
-    font-size: 30px;
+    color: #9800fd;
+    font-size: 50px;
     font-weight: bold;
     margin-right: 5px;
 }
@@ -320,7 +323,6 @@
     background: transparent;
     color: #3A2A78;
     cursor: pointer;
-    padding: 0.5rem;
 }
 
 .block_openai_chat_scieneers.scieneers-fullscreen {

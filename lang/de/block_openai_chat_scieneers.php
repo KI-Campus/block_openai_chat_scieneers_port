@@ -28,7 +28,7 @@ $string['openai_chat_scieneers:addinstance'] = 'Einen neuen KI Campus Chat Block
 $string['openai_chat_scieneers:myaddinstance'] = 'Einen neuen KI Campus Chat Block zur My Moodle Seite hinzufügen';
 $string['privacy:metadata'] = 'Der KI-Campus-Chat speichert keine personenbezogenen Nutzerdaten und übermittelt standardmäßig auch keine personenbezogenen Daten an Scieneers und die GWDG. Von Nutzern übermittelte Chat-Nachrichten werden jedoch vollständig an Scieneers und die GWDG übermittelt, die die Nachrichten ggf. zur Verbesserung der API speichern.';
 
-$string['blocktitle'] = 'Block Titel';
+$string['blocktitle'] = 'KI-Campus Chatbot';
 
 $string['restrictusage'] = 'Beschränken Sie die Chat-Nutzung auf angemeldete Benutzer';
 $string['restrictusagedesc'] = 'Wenn dieses Kontrollkästchen aktiviert ist, können nur angemeldete Benutzer das Chatfenster verwenden.';
@@ -62,7 +62,7 @@ $string['sourceoftruthreinforcement'] = 'Der Assistent wurde so trainiert, dass 
 $string['error_unknown_info_source'] = "In den Blockeinstellungen wurde eine unbekannte Informationsquelle angegeben. Bitte wenden Sie sich an den Administrator der Website, um den Block korrekt zu konfigurieren.";
 $string['error_unknown_info_source_admin'] = 'Unbekannte Informationsquelle. Setzen Sie die Informationsquelle auf eine der folgenden Klassen: {$a}. Lassen Sie die Quelle leer, um direkten Zugriff auf ChatGPT zu erhalten.';
 
-$string['chatbot_greeting'] = '👋&nbsp;&nbsp;Ich bin dein KI-Assistent.<br /><br />Frag mich zu Kursen, Inhalten oder allem rund um den KI-Campus.';
+$string['chatbot_greeting'] = '<p>Hallo! Ich bin dein KI-Assistent und unterstütze dich in zwei Modi:</p><ul><li><strong>Chatbot:</strong> Stelle mir allgemeine Fragen zu Kursen, zu Lerninhalten oder zum KI-Campus.</li><li><strong>Sokratischer Tutor:</strong> Vertiefe dein Wissen und verstehe komplexe Themen besser. Dabei helfe ich dir mit gezielten Rückfragen und Denkanstößen.</li></ul><p>Über den Schalter unter dem Chatfenster kannst du jederzeit zwischen den beiden Modi wechseln.</p><p>Mehr über die beiden Modi erfährst du <strong>HIER</strong>.</p>';
 $string['sendmessage'] = 'Senden';
-$string['socraticmode'] = 'Sokratischer Modus';
-$string['socraticmodeinfo'] = 'Im sokratischen Modus führt dich der Assistent mit Fragen zur Antwort, anstatt sie direkt zu geben.';
+$string['socraticmode'] = 'Sokratischer Tutor';
+$string['socraticmodeinfo'] = 'Der sokratischen Tutor führt dich als Assistent mit Fragen zur Antwort, anstatt sie direkt zu geben.';
