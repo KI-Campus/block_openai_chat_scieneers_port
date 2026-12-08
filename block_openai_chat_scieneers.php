@@ -84,13 +84,37 @@ class block_openai_chat_scieneers extends block_base {
         </ul>'; */
 
         $this->content->text .= '
-            <button type="button"
-                    class="scieneers-fullscreen-toggle"
-                    id="scieneers-fullscreen-' . $this->instance->id . '"
-                    title="Vollbild umschalten"
-                    aria-label="Vollbild umschalten">
-                <i class="fa fa-expand" aria-hidden="true"></i>
-            </button>
+            <div class="scieneers-toolbar">
+                <button type="button"
+                        class="scieneers-toolbar-btn scieneers-expand"
+                        id="scieneers-snap-left-' . $this->instance->id . '"
+                        title="Expandieren"
+                        aria-label="' . get_string('snapleft', 'block_openai_chat_scieneers') . '">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="4" x2="3" y2="20"/>
+                        <polyline points="13 8 8 12 13 16"/>
+                        <line x1="8" y1="12" x2="20" y2="12"/>
+                    </svg>
+                </button>
+                <button type="button"
+                        class="scieneers-toolbar-btn scieneers-collapse"
+                        id="scieneers-snap-right-' . $this->instance->id . '"
+                        title="Einklappen"
+                        aria-label="' . get_string('snapright', 'block_openai_chat_scieneers') . '">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="21" y1="4" x2="21" y2="20"/>
+                        <polyline points="11 8 16 12 11 16"/>
+                        <line x1="16" y1="12" x2="4" y2="12"/>
+                    </svg>
+                </button>
+                <button type="button"
+                        class="scieneers-toolbar-btn scieneers-fullscreen-toggle"
+                        id="scieneers-fullscreen-' . $this->instance->id . '"
+                        title="Vollbild umschalten"
+                        aria-label="Vollbild umschalten">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </button>
+            </div>
         ';
 
         $this->content->text .= '<div class="greeting-wrapper">

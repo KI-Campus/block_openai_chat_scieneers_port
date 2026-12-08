@@ -298,6 +298,20 @@
     position: relative;
 }
 
+/*
+ * When the right drawer carries --sci-drawer-w (set by resizedrawer.js),
+ * #page picks it up for its margin.  This replaces the inline
+ * page.style.marginRight that broke the course-title layout.
+ */
+@media (min-width: 992px) {
+    #page.drawers.show-drawer-right {
+        margin-right: var(--sci-drawer-w, 315px);
+    }
+    #page.drawers.show-drawer-left.show-drawer-right {
+        margin-right: var(--sci-drawer-w, 315px);
+    }
+}
+
 .block-drawer-resize {
     position: absolute;
     top: 0;
@@ -320,16 +334,34 @@
     margin-right: 5px;
 }
 
-/* Vollbild */
-.block_openai_chat_scieneers .scieneers-fullscreen-toggle {
+/* Toolbar */
+.block_openai_chat_scieneers .scieneers-toolbar {
     position: absolute;
-    top: 1rem;
+    top: 0.75rem;
     right: 1rem;
     z-index: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.block_openai_chat_scieneers .scieneers-toolbar-btn {
     border: none;
     background: transparent;
     color: #3A2A78;
     cursor: pointer;
+    padding: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+}
+
+.block_openai_chat_scieneers .scieneers-toolbar-btn:hover,
+.block_openai_chat_scieneers .scieneers-toolbar-btn:focus-visible {
+    background: rgba(20, 12, 50, 0.1);
 }
 
 .block_openai_chat_scieneers.scieneers-fullscreen {
