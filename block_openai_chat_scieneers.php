@@ -23,6 +23,8 @@
  */
 
 class block_openai_chat_scieneers extends block_base {
+    public $standalone = false;
+
     public function init() {
         $this->title = get_string('blocktitle', 'block_openai_chat_scieneers');
     }
@@ -50,13 +52,8 @@ class block_openai_chat_scieneers extends block_base {
         $sourceoftruth = !empty($this->config) && $this->config->sourceoftruth ? $this->config->sourceoftruth : '';
         $infosource    = !empty($this->config) && $this->config->infosource    ? $this->config->infosource    : '';
 
-        $this->page->requires->js_call_amd(
-            'block_openai_chat_scieneers/resizedrawer',
-            'init'
-        );
-        
         $this->page->requires->js('/blocks/openai_chat_scieneers/lib.js');
-        $this->page->requires->js_init_call('init', [$sourceoftruth, $infosource, $this->instance->id]);
+        $this->page->requires->js_init_call('init', [$sourceoftruth, $infosource, $this->instance->id, $this->standalone]);
 
         // Determine if name labels should be shown.
         $showlabelscss = '';
@@ -83,39 +80,26 @@ class block_openai_chat_scieneers extends block_base {
             <a href="https://ki-campus.org/kontakt" target="_blank">Kontaktformular</a></li>
         </ul>'; */
 
-        $this->content->text .= '
-            <div class="scieneers-toolbar">
-                <button type="button"
-                        class="scieneers-toolbar-btn scieneers-expand"
-                        id="scieneers-snap-left-' . $this->instance->id . '"
-                        title="Expandieren"
-                        aria-label="' . get_string('snapleft', 'block_openai_chat_scieneers') . '">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="3" y1="4" x2="3" y2="20"/>
-                        <polyline points="13 8 8 12 13 16"/>
-                        <line x1="8" y1="12" x2="20" y2="12"/>
-                    </svg>
-                </button>
-                <button type="button"
-                        class="scieneers-toolbar-btn scieneers-collapse"
-                        id="scieneers-snap-right-' . $this->instance->id . '"
-                        title="Einklappen"
-                        aria-label="' . get_string('snapright', 'block_openai_chat_scieneers') . '">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="21" y1="4" x2="21" y2="20"/>
-                        <polyline points="11 8 16 12 11 16"/>
-                        <line x1="16" y1="12" x2="4" y2="12"/>
-                    </svg>
-                </button>
-                <button type="button"
-                        class="scieneers-toolbar-btn scieneers-fullscreen-toggle"
-                        id="scieneers-fullscreen-' . $this->instance->id . '"
-                        title="Vollbild umschalten"
-                        aria-label="Vollbild umschalten">
-                    <i class="fa fa-expand" aria-hidden="true"></i>
-                </button>
-            </div>
-        ';
+        if (!$this->standalone) {
+            $fullscreenurl = new moodle_url('/blocks/openai_chat_scieneers/chat.php', [
+                'id' => $this->instance->id,
+                'contextid' => $this->page->context->id,
+            ]);
+            $fullscreenlabel = get_string('openfullscreen', 'block_openai_chat_scieneers');
+
+            $this->content->text .= '
+                <div class="scieneers-toolbar">
+                    <a href="' . $fullscreenurl->out() . '"
+                       target="_blank"
+                       class="scieneers-toolbar-btn scieneers-fullscreen-toggle"
+                       id="scieneers-fullscreen-' . $this->instance->id . '"
+                       title="' . s($fullscreenlabel) . '"
+                       aria-label="' . s($fullscreenlabel) . '">
+                        <i class="fa fa-expand" aria-hidden="true"></i>
+                    </a>
+                </div>
+            ';
+        }
 
         $this->content->text .= '<div class="greeting-wrapper">
             <div id="chatbotgreeting" style="margin-top: 5px; color: white; padding: 10px; background: #3a2a78; border-radius: 8px;">' . $greeting . '</div>

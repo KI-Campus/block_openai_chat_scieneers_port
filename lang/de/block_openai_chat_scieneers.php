@@ -64,5 +64,6 @@ $string['error_unknown_info_source_admin'] = 'Unbekannte Informationsquelle. Set
 
 $string['chatbot_greeting'] = '<p>Hallo! Ich bin dein KI-Assistent und unterstütze dich in zwei Modi:</p><ul><li><strong>Chatbot:</strong> Stelle mir allgemeine Fragen zu Kursen, zu Lerninhalten oder zum KI-Campus.</li><li><strong>Sokratischer Tutor:</strong> Vertiefe dein Wissen und verstehe komplexe Themen besser. Dabei helfe ich dir mit gezielten Rückfragen und Denkanstößen.</li></ul><p>Über den Schalter unter dem Chatfenster kannst du jederzeit zwischen den beiden Modi wechseln.</p><p>Mehr über die beiden Modi erfährst du <strong>HIER</strong>.</p>';
 $string['sendmessage'] = 'Senden';
+$string['openfullscreen'] = 'Im Vollbild in neuem Tab öffnen';
 $string['socraticmode'] = 'Sokratischer Tutor';
 $string['socraticmodeinfo'] = 'Im sokratischen Tutor-Modus führt dich der Assistent durch gezielte Fragen und Denkanstöße zur Antwort, anstatt sie dir direkt zu geben.';

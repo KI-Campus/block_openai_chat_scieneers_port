@@ -1,11 +1,52 @@
 var questionString = 'Ask a question...'
 var errorString = 'An error occurred! Please try again later.'
 
-const init = (Y, sourceOfTruth, infoSource, id) => {
+const getBlockDrawer = () =>
+    document.querySelector('#theme_boost-drawers-blocks')
+    || document.querySelector('[id$="drawers-blocks"]')
+
+const withBlockDrawer = (callback) => {
+    const drawer = getBlockDrawer()
+
+    if (!drawer || typeof require !== 'function') {
+        return
+    }
+    require(['theme_boost/drawers'], (DrawersModule) => {
+        const Drawers = DrawersModule.default || DrawersModule
+        const instance = Drawers.getDrawerInstanceForNode(drawer)
+        if (instance) {
+            callback(instance)
+        }
+    })
+}
+
+const openBlockDrawer = (options = {}, callback = null) => {
+    withBlockDrawer((instance) => {
+        if (!instance.isOpen) {
+            instance.openDrawer({focusOnCloseButton: false, setUserPref: false, ...options})
+        }
+        if (callback) {
+            callback(instance)
+        }
+    })
+}
+
+const closeBlockDrawer = () => {
+    withBlockDrawer((instance) => {
+        if (instance.isOpen) {
+            instance.closeDrawer({focusOnOpenButton: false})
+        }
+    })
+}
+
+const init = (Y, sourceOfTruth, infoSource, id, standalone) => {
     loadChatHistory(id, kiCampusChatBotCourseID)
+    if (!standalone) {
+        openBlockDrawer()
+    }
     // Floating chat bubble (bottom right) that opens the block drawer.
     const title = document.querySelector('#inst'+id+' .card-title, #inst'+id+' h5')?.textContent?.trim() || 'Chat';
-    if (!document.querySelector('#scieneers-chat-bubble-'+id)) {
+    if (!standalone && !document.querySelector('#scieneers-chat-bubble-'+id)) {
         document.body.insertAdjacentHTML('beforeend', `
             <div class="scieneers-chat-bubble" id="scieneers-chat-bubble-${id}" title="${title}">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="28" height="28">
@@ -17,19 +58,15 @@ const init = (Y, sourceOfTruth, infoSource, id) => {
         document.querySelector('#scieneers-chat-bubble-'+id).addEventListener('click', () => {
             const block = document.querySelector('#inst'+id)
 
-            const toggle = document.querySelector('[data-toggler="drawers"][data-action="toggle"][data-target="theme_boost-drawers-blocks"]')
-                || document.querySelector('[data-toggler="drawers"][data-action="toggle"][data-target$="drawers-blocks"]')
-            if (toggle) {
-                toggle.click()
-            }
-            if (block) {
-                block.scrollIntoView({behavior: 'smooth', block: 'start'})
-            }
+            openBlockDrawer({focusOnCloseButton: true, setUserPref: true}, () => {
+                if (block) {
+                    block.scrollIntoView({behavior: 'smooth', block: 'start'})
+                }
+            })
         })
 
         const bubble = document.querySelector('#scieneers-chat-bubble-'+id)
-        const drawer = document.querySelector('#theme_boost-drawers-blocks')
-            || document.querySelector('[id$="drawers-blocks"]')
+        const drawer = getBlockDrawer()
         const syncBubble = () => {
             bubble.style.display = (drawer && drawer.classList.contains('show')) ? 'none' : ''
         }
@@ -74,7 +111,6 @@ const init = (Y, sourceOfTruth, infoSource, id) => {
         })
     }
 
-    // Der Schalter folgt learning_mode_active aus den Antworten, nicht dem Klickzustand.
     const socraticToggle = document.querySelector('#scieneers-socratic-toggle-' + id)
 
     if (socraticToggle) {
@@ -90,29 +126,11 @@ const init = (Y, sourceOfTruth, infoSource, id) => {
         })
     }
 
-    const block = document.querySelector('#inst' + id);
     const fullscreenBtn = document.querySelector('#scieneers-fullscreen-' + id);
 
-    if (block && fullscreenBtn) {
-        const placeholder = document.createComment('chat-position');
-
+    if (fullscreenBtn) {
         fullscreenBtn.addEventListener('click', () => {
-            const active = block.classList.contains('scieneers-fullscreen');
-
-            if (active) {
-                placeholder.replaceWith(block);
-                block.classList.remove('scieneers-fullscreen');
-            } else {
-                block.before(placeholder);
-                document.body.appendChild(block);
-                block.classList.add('scieneers-fullscreen');
-            }
-
-            const icon = fullscreenBtn.querySelector('i');
-            icon.className = active ? 'fa fa-expand' : 'fa fa-compress';
-
-            fullscreenBtn.title = active ? 'Vergrößern' : 'Verkleinern';
-            fullscreenBtn.setAttribute('aria-label', fullscreenBtn.title);
+            closeBlockDrawer();
         });
     }
 
@@ -178,7 +196,7 @@ const persistChatMessage = (type, message) => {
         log.push({role: role, content: message})
         sessionStorage.setItem(chatStorageKey(), JSON.stringify(log))
     } catch (e) {
-        // sessionStorage voll oder nicht verfügbar – Chat bleibt trotzdem nutzbar.
+        //No saved Chat
     }
 }
 
@@ -440,7 +458,7 @@ const createCompletion = async (
             const result = await readChatStream(response, botMessage);
             data = {message: result.message, learning_mode_active: result.learningModeActive};
         } else {
-            // Normaler Endpunkt: vollständige JSON-Antwort.
+            // Normaler Endpunkt
             data = await response.json();
 
             if (typeof data.message !== 'string') {
@@ -502,10 +520,6 @@ const createCompletion = async (
 };
 
 const buildTranscript = () => {
-    /**
-     * Using the existing messages in the chat history, create a string that can be used to aid completion
-     * @return {JSONObject} A transcript of the conversation up to this point
-     */
     let transcript = []
     document.querySelectorAll('.openai_message').forEach((message, index) => {
         if (index === document.querySelectorAll('.openai_message').length - 1) {
