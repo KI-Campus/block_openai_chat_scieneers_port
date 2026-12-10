@@ -49,8 +49,7 @@ const init = (Y, sourceOfTruth, infoSource, id) => {
                 sourceOfTruth,
                 infoSource,
                 id,
-                kiCampusChatBotCourseID,
-                false
+                kiCampusChatBotCourseID
             );
             e.target.value = '';
         }
@@ -75,40 +74,19 @@ const init = (Y, sourceOfTruth, infoSource, id) => {
         })
     }
 
-    // Lernmodus-Zustand im Frontend speichern.
+    // Der Schalter folgt learning_mode_active aus den Antworten, nicht dem Klickzustand.
     const socraticToggle = document.querySelector('#scieneers-socratic-toggle-' + id)
-    const socraticStorageKey = 'scieneers_socratic_active'
 
     if (socraticToggle) {
-        // Zustand nach Reload wiederherstellen.
-        socraticToggle.checked = sessionStorage.getItem(socraticStorageKey) === 'true'
-
         socraticToggle.addEventListener('change', () => {
-            if (socraticToggle.checked) {
-                sessionStorage.setItem(socraticStorageKey, 'true')
-
-                addToChatLog('user', 'Starte den Lernmodus', id)
-                createCompletion(
-                    'Starte den Lernmodus',
-                    sourceOfTruth,
-                    infoSource,
-                    id,
-                    kiCampusChatBotCourseID,
-                    true
-                )
-            } else {
-                sessionStorage.removeItem(socraticStorageKey)
-
-                addToChatLog('user', 'Beende den Lernmodus', id)
-                createCompletion(
-                    'Beende den Lernmodus',
-                    sourceOfTruth,
-                    infoSource,
-                    id,
-                    kiCampusChatBotCourseID,
-                    false
-                )
-            }
+            createCompletion(
+                '',
+                sourceOfTruth,
+                infoSource,
+                id,
+                kiCampusChatBotCourseID,
+                socraticToggle.checked ? 'start' : 'stop'
+            )
         })
     }
 
@@ -157,18 +135,17 @@ const init = (Y, sourceOfTruth, infoSource, id) => {
 }
 
 const addToChatLog = (type, message, id, skipPersist) => {
-    /**
-     * Add a message to the chat UI
-     * @param {string} type Which side of the UI the message should be on. Can be "user" or "bot"
-     * @param {string} message The text of the message to add
-     * @param {boolean} skipPersist If true, do not write to sessionStorage (used when rendering from storage)
-     */
     let messageContainer = document.querySelector('#openai_chat_scieneers_log-'+id)
-    messageContainer.insertAdjacentHTML('beforeend', `
-        <div class='openai_message ${type}'>
-            ${message}
-        </div>
-    `)
+    const element = document.createElement('div')
+    element.className = 'openai_message ' + type
+
+    if (type === 'user') {
+        element.textContent = message
+    } else {
+        renderChatContent(element, message)
+    }
+
+    messageContainer.appendChild(element)
     messageContainer.scrollTop = messageContainer.scrollHeight
 
     if (!skipPersist) {
@@ -205,8 +182,67 @@ const persistChatMessage = (type, message) => {
     }
 }
 
+const setSocraticToggle = (id, active) => {
+    const toggle = document.querySelector('#scieneers-socratic-toggle-' + id);
+
+    if (toggle && typeof active === 'boolean') {
+        toggle.checked = active;
+    }
+};
+
+const markdownToHtml = text => {
+    const inline = s => s
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(\S(?:[^*]*?\S)?)\*/g, '<em>$1</em>');
+
+    let html = '';
+    let list = null;
+    let paragraph = [];
+
+    const closeParagraph = () => {
+        if (paragraph.length) {
+            html += '<p>' + paragraph.map(inline).join('<br>') + '</p>';
+            paragraph = [];
+        }
+    };
+
+    const closeList = () => {
+        if (list) {
+            html += '</' + list + '>';
+            list = null;
+        }
+    };
+
+    text.split('\n').forEach(line => {
+        const item = line.match(/^\s*(?:([-*+])|\d+[.)])\s+(.*)$/);
+
+        if (item) {
+            const type = item[1] ? 'ul' : 'ol';
+            closeParagraph();
+
+            if (list !== type) {
+                closeList();
+                html += '<' + type + '>';
+                list = type;
+            }
+
+            html += '<li>' + inline(item[2]) + '</li>';
+        } else if (line.trim() === '') {
+            closeParagraph();
+        } else {
+            closeList();
+            paragraph.push(line);
+        }
+    });
+
+    closeParagraph();
+    closeList();
+
+    return html;
+};
+
 const renderChatContent = (container, content) => {
-    const parsed = new DOMParser().parseFromString(content, 'text/html');
+    const parsed = new DOMParser().parseFromString(markdownToHtml(content || ''), 'text/html');
     const allowedTags = ['A', 'BR', 'P', 'STRONG', 'EM', 'B', 'I', 'UL', 'OL', 'LI'];
 
     const createSafeNode = node => {
@@ -267,6 +303,7 @@ const readChatStream = async (response, element) => {
 
     let buffer = '';
     let message = '';
+    let learningModeActive;
     let finished = false;
 
     const processLine = line => {
@@ -281,6 +318,7 @@ const readChatStream = async (response, element) => {
             updateChatResponse(element, message);
         } else if (event.type === 'final') {
             message = event.message || '';
+            learningModeActive = event.learning_mode_active;
             updateChatResponse(element, message);
             finished = true;
         } else if (event.type === 'error') {
@@ -319,7 +357,7 @@ const readChatStream = async (response, element) => {
         throw new Error('Stream wurde ohne finale Antwort beendet');
     }
 
-    return message;
+    return {message, learningModeActive};
 };
 
 const createCompletion = async (
@@ -328,7 +366,7 @@ const createCompletion = async (
     infoSource,
     id,
     courseID,
-    startSocraticV2 = false
+    socratic = null
 ) => {
     const input = document.querySelector('#openai_input-' + id);
     const sendButton = document.querySelector('#openai_send-' + id);
@@ -368,8 +406,10 @@ const createCompletion = async (
         moduleIDs: kiCampusChatBotModuleIDs
     };
 
-    if (startSocraticV2) {
+    if (socratic === 'start') {
         requestBody.startSocraticV2 = true;
+    } else if (socratic === 'stop') {
+        requestBody.stopSocraticV2 = true;
     }
 
     try {
@@ -393,24 +433,25 @@ const createCompletion = async (
         }
 
         const contentType = response.headers.get('content-type') || '';
-        let answer;
+        let data;
 
         if (contentType.includes('application/x-ndjson')) {
             // Streaming-Endpunkt.
-            answer = await readChatStream(response, botMessage);
+            const result = await readChatStream(response, botMessage);
+            data = {message: result.message, learning_mode_active: result.learningModeActive};
         } else {
             // Normaler Endpunkt: vollständige JSON-Antwort.
-            const data = await response.json();
+            data = await response.json();
 
             if (typeof data.message !== 'string') {
                 throw new Error(data.error || 'Ungültige API-Antwort');
             }
 
-            answer = data.message;
-            updateChatResponse(botMessage, answer);
+            updateChatResponse(botMessage, data.message);
         }
 
-        persistChatMessage('bot', answer);
+        persistChatMessage('bot', data.message);
+        setSocraticToggle(id, data.learning_mode_active);
 
     } catch (error) {
         console.error('Chat completion error:', error);
@@ -502,6 +543,8 @@ const loadChatHistory = (id, courseID) => {
         return response.json()
     })
     .then(data => {
+        setSocraticToggle(id, data.learning_mode_active)
+
         if (!Array.isArray(data.messages)) {
             return
         }

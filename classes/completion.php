@@ -43,6 +43,7 @@ class completion {
 	protected $kiCourseID;
     protected $kiModuleIDs;
 	protected $startSocraticV2;
+    protected $stopSocraticV2;
 
     /**
      * Initialize all the class properties that we'll need regardless of model
@@ -50,7 +51,7 @@ class completion {
      * @param array history: An array of objects containing the history of the conversation
      * @param string localsourceoftruth: The instance-level source of truth we got from the API call
      */
-    public function __construct($message, $history, $localsourceoftruth, $infosource, $courseID, $moduleIDs = [], $startSocraticV2 = false) {
+    public function __construct($message, $history, $localsourceoftruth, $infosource, $courseID, $moduleIDs = [], $startSocraticV2 = false, $stopSocraticV2 = false) {
         $this->prompt = $this->get_setting('prompt', get_string('defaultprompt', 'block_openai_chat_scieneers'));
         $this->assistantname = $this->get_setting('assistantname', get_string('defaultassistantname', 'block_openai_chat_scieneers'));
         $this->username = $this->get_setting('username', get_string('defaultusername', 'block_openai_chat_scieneers'));
@@ -64,6 +65,7 @@ class completion {
 		$this->kiCourseID = $courseID;
         $this->kiModuleIDs = $moduleIDs;
 		$this->startSocraticV2 = $startSocraticV2;
+        $this->stopSocraticV2 = $stopSocraticV2;
     }
 
     /**
@@ -129,9 +131,11 @@ class completion {
 		global $SESSION;
         $body = new \stdClass();
 		
-		$body->user_query = new \stdClass();
-        $body->user_query->role = "user";
-        $body->user_query->content = $this->message;
+		if ($this->message) {
+            $body->user_query = new \stdClass();
+            $body->user_query->role = "user";
+            $body->user_query->content = $this->message;
+        }
 
         $courseid = $this->kiCourseID;
 
@@ -148,7 +152,11 @@ class completion {
 		
 		if($this->startSocraticV2) {
 			$body->start_socratic_v2 = true;
-		}
+		} else if ($this->stopSocraticV2) {
+            $body->stop_socratic_v2 = true;
+        }
+
+        $body->ui_language = current_language();
 		
 		return $body;
 	}

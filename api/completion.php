@@ -48,9 +48,10 @@ if (!empty($body['moduleIDs']) && is_array($body['moduleIDs'])) {
     $kiModuleIDs = array_map('intval', $body['moduleIDs']);
 }
 
-$startSocraticV2 = !empty($body['startSocraticV2']) ? true : false;
+$startSocraticV2 = !empty($body['startSocraticV2']);
+$stopSocraticV2 = !empty($body['stopSocraticV2']);
 
-if (!$message) {
+if (!$message && !$startSocraticV2 && !$stopSocraticV2) {
     http_response_code(400);
     echo "'message' not included in request";
     die();
@@ -63,7 +64,8 @@ $completion = new \block_openai_chat_scieneers\completion(
     $infosource,
     $kiCourseID,
     $kiModuleIDs,
-    $startSocraticV2
+    $startSocraticV2,
+    $stopSocraticV2
 );
 
 $apiurl = rtrim(
