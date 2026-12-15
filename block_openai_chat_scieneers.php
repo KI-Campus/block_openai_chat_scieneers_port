@@ -52,6 +52,11 @@ class block_openai_chat_scieneers extends block_base {
         $sourceoftruth = !empty($this->config) && $this->config->sourceoftruth ? $this->config->sourceoftruth : '';
         $infosource    = !empty($this->config) && $this->config->infosource    ? $this->config->infosource    : '';
 
+        filter_manager::instance()->setup_page_for_filters(
+            $this->page,
+            $this->page->context
+        );
+
         $this->page->requires->js('/blocks/openai_chat_scieneers/lib.js');
         $this->page->requires->js_init_call('init', [$sourceoftruth, $infosource, $this->instance->id, $this->standalone]);
 
@@ -141,7 +146,7 @@ class block_openai_chat_scieneers extends block_base {
                 var userName = "' . $username . '";
 				var kiCampusChatBotCourseID = "' . $COURSE->id . '";
                 var kiCampusChatBotModuleIDs = ' . json_encode($moduleids) . ';
-
+                var kiCampusChatBotContextID = ' . $PAGE->context->id . ';
             </script>
 
             <style>

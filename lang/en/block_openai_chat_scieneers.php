@@ -23,12 +23,12 @@
  */
 
 $string['pluginname'] = 'Scieneers & KI Campus Chat Block';
-$string['openai_chat_scieneers'] = 'KI Campus Chat';
+$string['openai_chat_scieneers'] = 'KI-Campus Chat';
 $string['openai_chat_scieneers:addinstance'] = 'Add a new KI Campus Chat block';
 $string['openai_chat_scieneers:myaddinstance'] = 'Add a new KI Campus Chat block to the My Moodle page';
 $string['privacy:metadata'] = 'The KI Campus Chat block stores no personal user data; nor does it, by default, send personal data to the Scieneers and GWDG. However, chat messages submitted by users are sent in their entirety to Scieneers and GWDG, which may store messages in order to improve the API.';
 
-$string['blocktitle'] = 'Block title';
+$string['blocktitle'] = 'KI-Campus Chatbot';
 
 $string['restrictusage'] = 'Restrict chat usage to logged-in users';
 $string['restrictusagedesc'] = 'If this box is checked, only logged-in users will be able to use the chat box.';

@@ -23,7 +23,7 @@
  */
 
 $string['pluginname'] = 'Scieneers & KI Campus Chat Block';
-$string['openai_chat_scieneers'] = 'KI Campus Chat';
+$string['openai_chat_scieneers'] = 'KI-Campus Chat';
 $string['openai_chat_scieneers:addinstance'] = 'Einen neuen KI Campus Chat Block hinzufügen';
 $string['openai_chat_scieneers:myaddinstance'] = 'Einen neuen KI Campus Chat Block zur My Moodle Seite hinzufügen';
 $string['privacy:metadata'] = 'Der KI-Campus-Chat speichert keine personenbezogenen Nutzerdaten und übermittelt standardmäßig auch keine personenbezogenen Daten an Scieneers und die GWDG. Von Nutzern übermittelte Chat-Nachrichten werden jedoch vollständig an Scieneers und die GWDG übermittelt, die die Nachrichten ggf. zur Verbesserung der API speichern.';

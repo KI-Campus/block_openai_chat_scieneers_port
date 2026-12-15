@@ -208,107 +208,52 @@ const setSocraticToggle = (id, active) => {
     }
 };
 
-const markdownToHtml = text => {
-    const inline = s => s
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(\S(?:[^*]*?\S)?)\*/g, '<em>$1</em>');
+const renderChatContent = async (container, content) => {
+    container.textContent = content;
 
-    let html = '';
-    let list = null;
-    let paragraph = [];
-
-    const closeParagraph = () => {
-        if (paragraph.length) {
-            html += '<p>' + paragraph.map(inline).join('<br>') + '</p>';
-            paragraph = [];
-        }
-    };
-
-    const closeList = () => {
-        if (list) {
-            html += '</' + list + '>';
-            list = null;
-        }
-    };
-
-    text.split('\n').forEach(line => {
-        const item = line.match(/^\s*(?:([-*+])|\d+[.)])\s+(.*)$/);
-
-        if (item) {
-            const type = item[1] ? 'ul' : 'ol';
-            closeParagraph();
-
-            if (list !== type) {
-                closeList();
-                html += '<' + type + '>';
-                list = type;
+    try {
+        const response = await fetch(
+            `${M.cfg.wwwroot}/blocks/openai_chat_scieneers/api/format.php`,
+            {
+                method: 'POST',
+                body: new URLSearchParams({
+                    message: content,
+                    contextid: kiCampusChatBotContextID,
+                    sesskey: M.cfg.sesskey
+                })
             }
+        );
 
-            html += '<li>' + inline(item[2]) + '</li>';
-        } else if (line.trim() === '') {
-            closeParagraph();
-        } else {
-            closeList();
-            paragraph.push(line);
-        }
-    });
-
-    closeParagraph();
-    closeList();
-
-    return html;
-};
-
-const renderChatContent = (container, content) => {
-    const parsed = new DOMParser().parseFromString(markdownToHtml(content || ''), 'text/html');
-    const allowedTags = ['A', 'BR', 'P', 'STRONG', 'EM', 'B', 'I', 'UL', 'OL', 'LI'];
-
-    const createSafeNode = node => {
-        if (node.nodeType === Node.TEXT_NODE) {
-            return document.createTextNode(node.textContent);
+        if (!response.ok) {
+            throw new Error(`Formatting failed: ${response.status}`);
         }
 
-        if (node.nodeType !== Node.ELEMENT_NODE) {
-            return document.createDocumentFragment();
+        const data = await response.json();
+
+        if (typeof data.html !== 'string') {
+            console.error('Invalid formatting response:', data);
+            return;
         }
 
-        const tag = node.tagName;
-        const element = allowedTags.includes(tag)
-            ? document.createElement(tag.toLowerCase())
-            : document.createDocumentFragment();
+        container.innerHTML = data.html;
 
-        if (tag === 'A' && element instanceof HTMLAnchorElement) {
-            const href = node.getAttribute('href');
-
-            try {
-                const url = new URL(href, window.location.href);
-
-                if (['http:', 'https:'].includes(url.protocol)) {
-                    element.href = url.href;
-                    element.target = '_blank';
-                    element.rel = 'noopener noreferrer';
-                }
-            } catch (error) {
-                // Ungültige URL ignorieren.
-            }
-        }
-
-        node.childNodes.forEach(child => {
-            element.appendChild(createSafeNode(child));
+        require(['core_filters/events'], Events => {
+            Events.notifyFilterContentUpdated([container]);
         });
 
-        return element;
-    };
+    } catch (error) {
+        console.error('Chat formatting error:', error);
+    }
 
-    container.replaceChildren();
+    const messageContainer = container.parentElement;
 
-    parsed.body.childNodes.forEach(node => {
-        container.appendChild(createSafeNode(node));
-    });
+    if (messageContainer) {
+        messageContainer.scrollTop = messageContainer.scrollHeight;
+    }
 };
 
 const updateChatResponse = (element, message) => {
-    renderChatContent(element, message);
+    element.textContent = message;
     element.classList.remove('loading');
 
     const messageContainer = element.parentElement;
@@ -468,6 +413,7 @@ const createCompletion = async (
             updateChatResponse(botMessage, data.message);
         }
 
+        await renderChatContent(botMessage, data.message);
         persistChatMessage('bot', data.message);
         setSocraticToggle(id, data.learning_mode_active);
 
