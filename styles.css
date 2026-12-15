@@ -369,3 +369,9 @@
 body:has(.scieneers-fullscreen) .scieneers-chat-bubble {
     display: none !important;
 }
+
+.openai_message .filter_mathjaxloader_equation {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+}
