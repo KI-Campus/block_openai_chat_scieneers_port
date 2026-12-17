@@ -62,7 +62,9 @@ $string['sourceoftruthreinforcement'] = 'Der Assistent wurde so trainiert, dass 
 $string['error_unknown_info_source'] = "In den Blockeinstellungen wurde eine unbekannte Informationsquelle angegeben. Bitte wenden Sie sich an den Administrator der Website, um den Block korrekt zu konfigurieren.";
 $string['error_unknown_info_source_admin'] = 'Unbekannte Informationsquelle. Setzen Sie die Informationsquelle auf eine der folgenden Klassen: {$a}. Lassen Sie die Quelle leer, um direkten Zugriff auf ChatGPT zu erhalten.';
 
-$string['chatbot_greeting'] = '<p>Hallo! Ich bin dein KI-Assistent und unterstütze dich in zwei Modi:</p><ul><li><strong>Chatbot:</strong> Stelle mir allgemeine Fragen zu Kursen, zu Lerninhalten oder zum KI-Campus.</li><li><strong>Sokratischer Tutor:</strong> Vertiefe dein Wissen und verstehe komplexe Themen besser. Dabei helfe ich dir mit gezielten Rückfragen und Denkanstößen.</li></ul><p>Über den Schalter unter dem Chatfenster kannst du jederzeit zwischen den beiden Modi wechseln.</p><p>Mehr über die beiden Modi erfährst du <a href="https://ki-campus.org/chatbot" target="_blank"><strong>HIER</strong></a>.</p>';
+$string['chatbot_greeting'] = '<p>Hallo! Ich bin dein KI-Assistent und unterstütze dich in zwei Modi:</p><ul><li><strong>Chatbot:</strong> Stelle mir allgemeine Fragen zu Kursen, zu Lerninhalten oder zum KI-Campus.</li><li><strong>Sokratischer Tutor:</strong> Vertiefe dein Wissen und verstehe komplexe Themen besser. Dabei helfe ich dir mit gezielten Rückfragen und Denkanstößen.</li></ul><p>Über den Schalter unter dem Chatfenster kannst du jederzeit zwischen den beiden Modi wechseln.</p>';
+$string['greeting_message'] = 'Begrüßungstext des Chatbots';
+$string['greeting_message_desc'] = 'Der Begrüßungstext, vom Chat. HTML ist erlaubt.';
 $string['sendmessage'] = 'Senden';
 $string['openfullscreen'] = 'Im Vollbild in neuem Tab öffnen';
 $string['socraticmode'] = 'Sokratischer Tutor';

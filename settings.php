@@ -79,3 +79,11 @@ $settings->add(new admin_setting_configpasswordunmask(
     '',                                                // default value (empty)
     PARAM_TEXT
 ));
+
+$settings->add(new admin_setting_configtextarea(
+    'block_openai_chat_scieneers/greeting_message',
+    get_string('greeting_message', 'block_openai_chat_scieneers'),
+    get_string('greeting_message_desc', 'block_openai_chat_scieneers'),
+    get_string('chatbot_greeting', 'block_openai_chat_scieneers'),
+    PARAM_RAW
+));

@@ -77,13 +77,10 @@ class block_openai_chat_scieneers extends block_base {
         $username = get_config('block_openai_chat_scieneers', 'username') ? get_config('block_openai_chat_scieneers', 'username') : get_string('defaultusername', 'block_openai_chat_scieneers');
 
         $this->content = new stdClass;
-        $greeting = get_string('chatbot_greeting', 'block_openai_chat_scieneers');
-
-        /* $this->content->text = '<ul class="chatnavbar" style="list-style: none; display: inline">
-            <li class="active-elem" style="display: inline">Chatbot</li>
-            <li class="inactive-elem" style="display: inline">
-            <a href="https://ki-campus.org/kontakt" target="_blank">Kontaktformular</a></li>
-        </ul>'; */
+        $greeting = get_config('block_openai_chat_scieneers', 'greeting_message');
+        if (empty($greeting)) {
+            $greeting = get_string('chatbot_greeting', 'block_openai_chat_scieneers');
+        }
 
         if (!$this->standalone) {
             $fullscreenurl = new moodle_url('/blocks/openai_chat_scieneers/chat.php', [

@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_openai_chat_scieneers';
-$plugin->version = 2026091702;
+$plugin->version = 2026121700;
 $plugin->requires = 2020061513;
 $plugin->maturity = MATURITY_STABLE;
 $plugin->release = '1.6.1';
