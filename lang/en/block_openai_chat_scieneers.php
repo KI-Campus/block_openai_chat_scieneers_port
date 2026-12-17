@@ -67,7 +67,7 @@ $string['apikey'] = 'API Key';
 $string['apikeydesc'] = 'Enter the API key used to authenticate with the Scieneers chatbot backend.';
 $string['apikeymissing'] = 'API key is not configured. Please contact the site administrator.';
 
-$string['chatbot_greeting'] = '<p>Hello! I am your AI Assistant and will support you in two modes:</p><ul><li><strong>Chatbot:</strong> Ask me general questions about courses, learning content, or the KI Campus.</li><li><strong>Socratic Tutor:</strong> Deepen your knowledge and better understand complex topics. I will help you with targeted questions and thought stimuli.</li></ul><p>You can switch between the two modes at any time using the toggle under the chat window.</p><p>Learn more about the two modes <strong>HERE</strong>.</p>';
+$string['chatbot_greeting'] = '<p>Hello! I am your AI Assistant and will support you in two modes:</p><ul><li><strong>Chatbot:</strong> Ask me general questions about courses, learning content, or the KI Campus.</li><li><strong>Socratic Tutor:</strong> Deepen your knowledge and better understand complex topics. I will help you with targeted questions and thought stimuli.</li></ul><p>You can switch between the two modes at any time using the toggle under the chat window.</p><p>Learn more about the two modes <a href="https://ki-campus.org/chatbot" target="_blank"><strong>HERE</strong></a>.</p>';
 $string['sendmessage'] = 'Send';
 $string['openfullscreen'] = 'Open fullscreen in a new tab';
 $string['socraticmode'] = 'Socratic tutor';
